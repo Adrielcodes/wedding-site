@@ -6,7 +6,8 @@ type RSVPRequest = {
   lastName?: string
   email?: string
   attendance?: "yes" | "no"
-  guests?: string | null
+  plusOne?: "yes" | "no" | "maybe" | null
+  plusOneName?: string
   meal?: string | null
   dietary?: string
   songRequest?: string
@@ -25,7 +26,8 @@ export async function POST(request: Request) {
     const lastName = body.lastName?.trim() ?? ""
     const email = body.email?.trim() ?? ""
     const attendance = body.attendance
-    const guests = body.guests?.trim() ?? ""
+    const plusOne = body.plusOne ?? ""
+    const plusOneName = body.plusOneName?.trim() ?? ""
     const meal = body.meal?.trim() ?? ""
     const dietary = body.dietary?.trim() ?? ""
     const songRequest = body.songRequest?.trim() ?? ""
@@ -39,8 +41,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 })
     }
 
-    if (attendance === "yes" && (!guests || !meal)) {
-      return NextResponse.json({ error: "Please provide guest count and meal preference." }, { status: 400 })
+    if (attendance === "yes" && (!["yes", "no", "maybe"].includes(plusOne) || !meal)) {
+      return NextResponse.json({ error: "Please answer the plus one question and pick a meal preference." }, { status: 400 })
     }
 
     const smtpHost = process.env.SMTP_HOST
@@ -78,13 +80,16 @@ export async function POST(request: Request) {
     })
 
     const fullName = `${firstName} ${lastName}`
-    const attendanceText = attendance === "yes" ? "Joyfully Accepts" : "Regretfully Declines"
+    const attendanceText = attendance === "yes" ? "Will be there" : "Can't make it"
+    const plusOneText =
+      plusOne === "yes" ? `Yes${plusOneName ? ` (${plusOneName})` : ""}` :
+      plusOne === "maybe" ? "Not sure yet" : "No, just them"
 
     const lines = [
       `Name: ${fullName}`,
       `Email: ${email}`,
       `Attendance: ${attendanceText}`,
-      attendance === "yes" ? `Guests: ${guests}` : null,
+      attendance === "yes" ? `Plus One: ${plusOneText}` : null,
       attendance === "yes" ? `Meal: ${meal}` : null,
       attendance === "yes" ? `Dietary: ${dietary || "None"}` : null,
       songRequest ? `Song Request: ${songRequest}` : null,
@@ -95,16 +100,17 @@ export async function POST(request: Request) {
       from: smtpFrom,
       to: rsvpToEmail,
       replyTo: email,
-      subject: `New RSVP: ${fullName} (${attendanceText})`,
+      subject: `Preliminary RSVP: ${fullName} (${attendanceText})`,
       text: lines.join("\n"),
       html: `
-        <h2>New RSVP Received</h2>
+        <h2>New Preliminary RSVP</h2>
         <p><strong>Name:</strong> ${fullName}</p>
         <p><strong>Email:</strong> ${email}</p>
         <p><strong>Attendance:</strong> ${attendanceText}</p>
-        ${attendance === "yes" ? `<p><strong>Guests:</strong> ${guests}</p>` : ""}
+        ${attendance === "yes" ? `<p><strong>Plus One:</strong> ${plusOneText}</p>` : ""}
         ${attendance === "yes" ? `<p><strong>Meal:</strong> ${meal}</p>` : ""}
         ${attendance === "yes" ? `<p><strong>Dietary:</strong> ${dietary || "None"}</p>` : ""}
+        ${songRequest ? `<p><strong>Song Request:</strong> ${songRequest}</p>` : ""}
         <p><strong>Message:</strong> ${message || "None"}</p>
       `,
     })

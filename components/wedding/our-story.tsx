@@ -8,27 +8,27 @@ const milestones = [
   {
     date: "Dec 2024",
     title: "First Meeting",
-    description: "We met at a friend's Christmas gathering. My first impression was confusion — he drew me in a game. Not love at first sight, but definitely laughter.",
+    description: "A friend's Christmas party and a party game. It wasn't love at first sight — mostly confusion, and a lot of laughing.",
   },
   {
     date: "Mar 2025",
     title: "First Date",
-    description: "Rooftop cinema, Ratatouille, and an Italian dinner straight from the film. The perfect beginning.",
+    description: "Ratatouille at a rooftop cinema, then Italian food after. It only felt right.",
   },
   {
     date: "May 2025",
     title: "Officially Us",
-    description: "A picnic in the park. He asked me to be his girlfriend, and we celebrated the only logical way — sushi.",
+    description: "A picnic in the park. Adriel asked Zamirah to be his girlfriend, and we celebrated the way we celebrate most things — with sushi.",
   },
   {
     date: "Mar 2026",
     title: "The Proposal",
-    description: "Puerto Rico. Surrounded by family, at the beach. The view, the moment, and the answer — all perfect.",
+    description: "On the beach in Puerto Rico. She said yes.",
   },
   {
     date: "Jul 2027",
-    title: "Forever Begins",
-    description: "We can't wait to celebrate our love with all of our favorite people. This is just the beginning.",
+    title: "The Wedding",
+    description: "Miami, with all of our favorite people. We'd love for you to be there.",
   },
 ]
 
@@ -143,14 +143,14 @@ export function OurStory() {
           <RevealBlock delay={200}>
             <p className="luxury-label mb-6">Zamirah &amp; Adriel</p>
             <h3 className="font-serif text-3xl md:text-4xl text-foreground leading-snug mb-6">
-              A love story written<br />
-              <em>in laughter and adventure.</em>
+              From a Christmas party<br />
+              <em>to Miami.</em>
             </h3>
             <p className="font-sans text-muted-foreground leading-relaxed mb-5" style={{ fontSize: "0.95rem" }}>
-              What started as a chaotic Christmas game turned into a rooftop cinema date, spontaneous sushi nights, and a beachside proposal in Puerto Rico — proof that the best love stories begin unexpectedly.
+              We met at a friend&apos;s Christmas party in December 2024, over a party game that had us both laughing. A few months later we went on our first date — Ratatouille on a rooftop, Italian dinner after — and by that May we were official. In March 2026, on a beach in Puerto Rico, we got engaged.
             </p>
             <p className="font-sans text-muted-foreground leading-relaxed" style={{ fontSize: "0.95rem" }}>
-              On July 2, 2027, in Miami, FL, we invite you to witness the next chapter of our forever.
+              Now we&apos;re getting married in Miami on July 2, 2027, and we want you there with us.
             </p>
             <div className="flex items-center gap-4 mt-8">
               <span className="gold-divider" />

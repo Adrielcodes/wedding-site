@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react"
 import { Clock, MapPin, Calendar, Shirt } from "lucide-react"
+import { AttireInspo } from "./attire-inspo"
 import { SectionOrnament, CornerAccents } from "./section-ornament"
 
 function RevealBlock({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
@@ -107,30 +108,12 @@ export function EventDetails() {
             {/* Divider */}
             <div className="h-px w-full mb-8" style={{ background: "rgba(201,168,76,0.15)" }} />
 
-            {/* Two time columns */}
-            <div className="grid md:grid-cols-2 gap-8">
-              <div>
-                <div className="flex items-center gap-3 mb-3">
-                  <Clock className="w-3.5 h-3.5 flex-shrink-0" style={{ color: "var(--accent)" }} />
-                  <span className="font-sans text-white/70" style={{ fontSize: "0.85rem" }}>
-                    4:00 PM — Guest Arrival
-                  </span>
-                </div>
-                <p className="font-sans text-white/55 leading-relaxed pl-6" style={{ fontSize: "0.88rem" }}>
-                  Please arrive by 4:00 PM to park, find your seat, and settle in before the ceremony begins.
-                </p>
-              </div>
-              <div>
-                <div className="flex items-center gap-3 mb-3">
-                  <Clock className="w-3.5 h-3.5 flex-shrink-0" style={{ color: "var(--accent)" }} />
-                  <span className="font-sans text-white/70" style={{ fontSize: "0.85rem" }}>
-                    5:00 PM — Ceremony
-                  </span>
-                </div>
-                <p className="font-sans text-white/55 leading-relaxed pl-6" style={{ fontSize: "0.88rem" }}>
-                  Exchange of vows in an intimate garden setting at Cinco Farm Gardens, followed by dinner, dancing, and celebration under the stars.
-                </p>
-              </div>
+            {/* Times — not set yet */}
+            <div className="flex items-start gap-3">
+              <Clock className="w-3.5 h-3.5 mt-1 flex-shrink-0" style={{ color: "var(--accent)" }} />
+              <p className="font-sans text-white/55 leading-relaxed" style={{ fontSize: "0.88rem" }}>
+                Ceremony and reception times are coming soon. We&apos;ll post the full schedule here once it&apos;s set.
+              </p>
             </div>
           </div>
         </RevealBlock>
@@ -138,7 +121,7 @@ export function EventDetails() {
         {/* Dress Code */}
         <RevealBlock delay={300}>
           <div
-            className="text-center py-14 px-8 lift gold-sweep"
+            className="text-center py-14 px-6 md:px-12"
             style={{ border: "1px solid rgba(201,168,76,0.2)" }}
           >
             <div
@@ -159,11 +142,15 @@ export function EventDetails() {
               Dress Code
             </p>
             <h3 className="font-serif text-white text-3xl md:text-4xl mb-4">
-              Black Tie
+              Formal Attire
             </h3>
-            <p className="font-sans text-white/60 max-w-xl mx-auto leading-relaxed" style={{ fontSize: "0.88rem" }}>
-              We invite you to dress elegantly for our celebration. Suggested palette: BLACK! That&apos;s it! Please avoid any color.
+            <p className="font-sans text-white/60 max-w-xl mx-auto leading-relaxed mb-3" style={{ fontSize: "0.88rem" }}>
+              Long dresses and suits. No need for a tuxedo or ball gown, but please dress up.
             </p>
+            <p className="font-sans text-white/60 max-w-xl mx-auto leading-relaxed" style={{ fontSize: "0.88rem" }}>
+              Suggested palette: BLACK! That&apos;s it! Please avoid any color.
+            </p>
+            <AttireInspo />
           </div>
         </RevealBlock>
 

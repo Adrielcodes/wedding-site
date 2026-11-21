@@ -181,7 +181,7 @@ export function RSVPForm() {
   const [submitted,    setSubmitted]    = useState(false)
   const [birdsPhase,   setBirdsPhase]   = useState<"off"|"on"|"fading">("off")
   const [attendance,   setAttendance]   = useState<string>("")
-  const [guests,       setGuests]       = useState<string>("")
+  const [plusOne,      setPlusOne]      = useState<string>("")
   const [meal,         setMeal]         = useState<string>("")
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -197,7 +197,8 @@ export function RSVPForm() {
         lastName:    String(formData.get("lastName")    ?? "").trim(),
         email:       String(formData.get("email")       ?? "").trim(),
         attendance,
-        guests:      attendance === "yes" ? guests : null,
+        plusOne:     attendance === "yes" ? plusOne : null,
+        plusOneName: attendance === "yes" && plusOne === "yes" ? String(formData.get("plusOneName") ?? "").trim() : "",
         meal:        attendance === "yes" ? meal   : null,
         dietary:     attendance === "yes" ? String(formData.get("dietary") ?? "").trim() : "",
         songRequest: String(formData.get("songRequest") ?? "").trim(),
@@ -326,10 +327,16 @@ export function RSVPForm() {
           <span style={{ display: "inline-block", width: 60, height: 1, background: "var(--accent)" }} />
           <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.62rem", letterSpacing: "0.45em",
             textTransform: "uppercase", color: "rgba(245,237,224,0.35)" }}>
-            Reply by June 15, 2027
+            Preliminary RSVP
           </p>
           <span style={{ display: "inline-block", width: 60, height: 1, background: "var(--accent)" }} />
         </div>
+        <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.88rem", lineHeight: 1.7,
+          color: "rgba(245,237,224,0.55)", maxWidth: 520, margin: "1.75rem auto 0", padding: "0 1.5rem" }}>
+          If you already know you&apos;ll be there, let us know now so we can start planning.
+          Formal invitations with a final RSVP will come later, and you can update anything then,
+          including your plus one.
+        </p>
       </div>
 
       {/* Envelope */}
@@ -464,7 +471,7 @@ export function RSVPForm() {
                         color: "rgba(20,14,6,0.85)", lineHeight: 1 }}>Thank You</h3>
                       <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.85rem", color: "rgba(40,28,10,0.5)",
                         marginTop: "1rem", lineHeight: 1.7 }}>
-                        We&apos;ve received your response and can&apos;t wait to celebrate with you.
+                        You&apos;re on our list. We&apos;ll follow up with formal invitations and a final RSVP closer to the date.
                       </p>
                     </div>
                   ) : (
@@ -479,15 +486,15 @@ export function RSVPForm() {
                       <div>
                         <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.62rem", letterSpacing: "0.28em",
                           textTransform: "uppercase", color: "rgba(30,20,10,0.45)", marginBottom: "1rem" }}>
-                          Will You Attend?
+                          Can You Make It?
                         </p>
                         <div style={{ display: "flex", gap: "1.5rem" }}>
                           {[
-                            { value: "yes", label: "Joyfully Accept" },
-                            { value: "no",  label: "Regretfully Decline" },
+                            { value: "yes", label: "I'll Be There" },
+                            { value: "no",  label: "Can't Make It" },
                           ].map(({ value, label }) => (
                             <button key={value} type="button"
-                              onClick={() => { setAttendance(value); if (value !== "yes") { setGuests(""); setMeal("") } }}
+                              onClick={() => { setAttendance(value); if (value !== "yes") { setPlusOne(""); setMeal("") } }}
                               style={{
                                 fontFamily: "var(--font-sans)", fontSize: "0.82rem",
                                 color: attendance === value ? "var(--accent)" : "rgba(30,20,10,0.38)",
@@ -504,20 +511,40 @@ export function RSVPForm() {
                       {attendance === "yes" && (
                         <>
                           <div>
-                            <label htmlFor="guests" style={{ display: "block", fontFamily: "var(--font-sans)",
-                              fontSize: "0.62rem", letterSpacing: "0.28em", textTransform: "uppercase",
-                              color: "rgba(30,20,10,0.45)", marginBottom: "0.5rem" }}>Number of Guests</label>
-                            <select id="guests" value={guests} onChange={e => setGuests(e.target.value)} required
-                              style={{ width: "100%", background: "transparent", fontFamily: "var(--font-sans)",
-                                fontSize: "0.95rem", color: guests ? "rgba(20,14,6,0.85)" : "rgba(30,20,10,0.3)",
-                                outline: "none", paddingBottom: "0.6rem", cursor: "pointer",
-                                borderBottom: "1px solid rgba(160,130,80,0.3)" }}>
-                              <option value="" disabled>Select guests</option>
-                              {["1","2","3","4"].map(n => (
-                                <option key={n} value={n}>{n} Guest{parseInt(n) > 1 ? "s" : ""}</option>
+                            <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.62rem", letterSpacing: "0.28em",
+                              textTransform: "uppercase", color: "rgba(30,20,10,0.45)", marginBottom: "0.4rem" }}>
+                              Plus One
+                            </p>
+                            <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.78rem", lineHeight: 1.6,
+                              color: "rgba(40,28,10,0.5)", marginBottom: "1rem" }}>
+                              Only if your invitation includes one. Not sure yet? That&apos;s fine, pick
+                              &ldquo;Not sure yet&rdquo; and you can confirm with the final RSVP.
+                            </p>
+                            <div style={{ display: "flex", flexWrap: "wrap", gap: "1.5rem" }}>
+                              {[
+                                { value: "no",    label: "Just me" },
+                                { value: "yes",   label: "Bringing a plus one" },
+                                { value: "maybe", label: "Not sure yet" },
+                              ].map(({ value, label }) => (
+                                <button key={value} type="button" onClick={() => setPlusOne(value)}
+                                  aria-pressed={plusOne === value}
+                                  style={{
+                                    fontFamily: "var(--font-sans)", fontSize: "0.82rem",
+                                    color: plusOne === value ? "var(--accent)" : "rgba(30,20,10,0.38)",
+                                    borderBottom: plusOne === value ? "1px solid var(--accent)" : "1px solid transparent",
+                                    paddingBottom: "0.25rem", background: "none", cursor: "pointer",
+                                    transition: "color 0.2s, border-color 0.2s",
+                                  }}>
+                                  {label}
+                                </button>
                               ))}
-                            </select>
+                            </div>
                           </div>
+
+                          {plusOne === "yes" && (
+                            <Field id="plusOneName" name="plusOneName"
+                              placeholder="If you know it" label="Plus One's Name (Optional)" />
+                          )}
 
                           <div>
                             <label htmlFor="meal" style={{ display: "block", fontFamily: "var(--font-sans)",
@@ -558,7 +585,7 @@ export function RSVPForm() {
 
                       <div style={{ paddingTop: "0.5rem" }}>
                         <button type="submit"
-                          disabled={isSubmitting || !attendance || (attendance === "yes" && (!guests || !meal))}
+                          disabled={isSubmitting || !attendance || (attendance === "yes" && (!plusOne || !meal))}
                           style={{ fontFamily: "var(--font-sans)", fontSize: "0.65rem", letterSpacing: "0.35em",
                             textTransform: "uppercase", padding: "0.9rem 3rem",
                             border: "1px solid var(--accent)", color: "var(--accent)",
