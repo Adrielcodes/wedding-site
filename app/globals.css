@@ -4,31 +4,31 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Luxury Wedding — Forest Green · Black · Dark Gold */
+  /* Wedding palette — Forest · Gold · Beige */
 
-  /* Luxury dark forest green — main background */
-  --background: oklch(0.083 0.032 148);
-  --foreground: oklch(0.92 0.014 85);
+  /* Deep forest green — main background */
+  --background: oklch(0.2 0.038 158);
+  --foreground: oklch(0.94 0.02 85);
 
   /* Card — same family, very slightly lighter */
-  --card: oklch(0.095 0.028 148);
+  --card: oklch(0.23 0.04 158);
   --card-foreground: oklch(0.92 0.014 85);
 
   /* Popover */
-  --popover: oklch(0.095 0.028 148);
+  --popover: oklch(0.23 0.04 158);
   --popover-foreground: oklch(0.92 0.014 85);
 
   /* Primary — mid forest green */
   --primary: oklch(0.32 0.1 155);
   --primary-foreground: oklch(0.96 0.015 85);
 
-  /* Secondary — dark warm forest-brown (same family, slightly warmer) */
-  --secondary: oklch(0.090 0.022 118);
+  /* Secondary — a shade deeper forest, for alternating dark sections */
+  --secondary: oklch(0.17 0.034 158);
   --secondary-foreground: oklch(0.92 0.014 85);
 
   /* Muted */
-  --muted: oklch(0.13 0.020 135);
-  --muted-foreground: oklch(0.62 0.022 85);
+  --muted: oklch(0.26 0.035 158);
+  --muted-foreground: oklch(0.8 0.025 85);
 
   /* Accent — Rich antique gold */
   --accent: oklch(0.68 0.14 78);
@@ -40,17 +40,20 @@
   --gold-deep: oklch(0.52 0.11 72);
   --ivory: oklch(0.95 0.018 92);
   --ivory-dim: oklch(0.88 0.02 92);
-  --forest: oklch(0.083 0.032 148);
-  --forest-light: oklch(0.16 0.05 150);
-  --ink: oklch(0.05 0.01 150);
+  --forest: oklch(0.2 0.038 158);
+  --forest-deep: oklch(0.14 0.03 158);
+  --forest-light: oklch(0.3 0.05 155);
+  --ink: oklch(0.24 0.03 158);
+  --beige: oklch(0.925 0.025 85);
+  --beige-deep: oklch(0.88 0.03 82);
 
   /* Destructive */
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
 
   /* Border — dark gold */
-  --border: oklch(0.28 0.04 78);
-  --input: oklch(0.13 0.018 120);
+  --border: oklch(0.38 0.05 78);
+  --input: oklch(0.26 0.03 158);
   --ring: oklch(0.68 0.14 78);
 
   /* Charts */
@@ -63,7 +66,7 @@
   --radius: 0.125rem;
 
   /* Sidebar */
-  --sidebar: oklch(0.095 0.028 148);
+  --sidebar: oklch(0.23 0.04 158);
   --sidebar-foreground: oklch(0.92 0.014 85);
   --sidebar-primary: oklch(0.32 0.1 155);
   --sidebar-primary-foreground: oklch(0.96 0.015 85);
@@ -165,10 +168,47 @@
   body {
     @apply bg-background text-foreground;
   }
-  html {
-    scroll-behavior: smooth;
-  }
 }
+
+/* ─── Beige paper sections — forest ink + deep gold ──────────── */
+.paper-section {
+  --background: var(--beige);
+  --foreground: var(--ink);
+  --card: oklch(0.95 0.02 85);
+  --card-foreground: var(--ink);
+  --muted-foreground: oklch(0.42 0.03 75);
+  --border: oklch(0.72 0.05 78);
+  --accent: oklch(0.55 0.11 75);
+  --secondary: var(--beige-deep);
+  color: var(--foreground);
+  background-color: var(--beige);
+  background-image:
+    radial-gradient(120% 80% at 20% 0%, rgba(255,252,244,0.75) 0%, rgba(255,252,244,0) 60%),
+    radial-gradient(100% 70% at 90% 100%, rgba(170,140,90,0.14) 0%, rgba(170,140,90,0) 60%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.27 0 0 0 0 0.15 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: auto, auto, 220px 220px;
+}
+/* gold line-art is drawn for dark backgrounds — deepen it on paper */
+.paper-section .ornament svg,
+.paper-section .corner-accent { filter: brightness(0.6) saturate(1.5) contrast(1.15); }
+.paper-section .gold-sweep::after {
+  background: linear-gradient(100deg, transparent, rgba(160, 120, 40, 0.10) 45%, rgba(160, 120, 40, 0.16) 50%, transparent);
+}
+
+/* ─── Readable body copy ─────────────────────────────────────── */
+.body-copy {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--muted-foreground);
+}
+@media (min-width: 768px) { .body-copy { font-size: 1.1rem; } }
+
+/* ─── Lenis smooth scrolling ─────────────────────────────────── */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
 
 /* ─── Scroll reveal — bidirectional ─────────────────────────── */
 .scroll-reveal {

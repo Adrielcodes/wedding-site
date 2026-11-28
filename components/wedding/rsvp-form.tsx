@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { SectionOrnament, CornerAccents } from "./section-ornament"
+import { CrackingSeal } from "./wax-seal"
 
 // ── Birds — large, aimed at screen corners ─────────────────
 const BIRDS = [
@@ -157,24 +158,6 @@ function FieldTextarea({
   )
 }
 
-// ── Wax seal SVG ──────────────────────────────────────────
-function WaxSeal({ size = 72 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path
-        d="M36 4 C42 2 50 6 55 12 C61 16 68 22 68 30 C70 38 66 48 60 54 C54 62 44 70 36 68 C28 70 18 62 12 54 C6 48 2 38 4 30 C4 22 10 14 16 9 C22 4 30 6 36 4Z"
-        fill="var(--accent)" opacity="0.9"
-      />
-      <circle cx="36" cy="36" r="22" stroke="rgba(255,255,255,0.25)" strokeWidth="1" fill="none" />
-      <text x="36" y="41" textAnchor="middle"
-        fontFamily="Georgia, serif" fontSize="14" fontWeight="400"
-        fill="rgba(255,255,255,0.9)" letterSpacing="2">
-        Z·A
-      </text>
-    </svg>
-  )
-}
-
 // ── RSVP Form ─────────────────────────────────────────────
 export function RSVPForm() {
   const [opened,       setOpened]       = useState(false)
@@ -182,7 +165,6 @@ export function RSVPForm() {
   const [birdsPhase,   setBirdsPhase]   = useState<"off"|"on"|"fading">("off")
   const [attendance,   setAttendance]   = useState<string>("")
   const [plusOne,      setPlusOne]      = useState<string>("")
-  const [meal,         setMeal]         = useState<string>("")
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
@@ -199,8 +181,6 @@ export function RSVPForm() {
         attendance,
         plusOne:     attendance === "yes" ? plusOne : null,
         plusOneName: attendance === "yes" && plusOne === "yes" ? String(formData.get("plusOneName") ?? "").trim() : "",
-        meal:        attendance === "yes" ? meal   : null,
-        dietary:     attendance === "yes" ? String(formData.get("dietary") ?? "").trim() : "",
         songRequest: String(formData.get("songRequest") ?? "").trim(),
         message:     String(formData.get("message")     ?? "").trim(),
       }
@@ -400,15 +380,11 @@ export function RSVPForm() {
               {/* Wax seal — bottom: 0, left: 50% pins center exactly on the fold point */}
               <div style={{
                 position: "absolute", bottom: 0, left: "50%",
-                transform: opened
-                  ? "translate(-50%, 50%) scale(0.65)"
-                  : "translate(-50%, 50%) scale(1)",
-                opacity: opened ? 0 : 1,
-                transition: "opacity 0.3s ease, transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)",
+                transform: "translate(-50%, 50%)",
                 zIndex: 4, filter: "drop-shadow(0 4px 14px rgba(0,0,0,0.32))",
                 pointerEvents: "none",
               }}>
-                <WaxSeal size={72} />
+                <CrackingSeal size={84} cracked={opened} id="rsvp-seal" />
               </div>
             </div>
 
@@ -494,7 +470,7 @@ export function RSVPForm() {
                             { value: "no",  label: "Can't Make It" },
                           ].map(({ value, label }) => (
                             <button key={value} type="button"
-                              onClick={() => { setAttendance(value); if (value !== "yes") { setPlusOne(""); setMeal("") } }}
+                              onClick={() => { setAttendance(value); if (value !== "yes") setPlusOne("") }}
                               style={{
                                 fontFamily: "var(--font-sans)", fontSize: "0.82rem",
                                 color: attendance === value ? "var(--accent)" : "rgba(30,20,10,0.38)",
@@ -546,27 +522,6 @@ export function RSVPForm() {
                               placeholder="If you know it" label="Plus One's Name (Optional)" />
                           )}
 
-                          <div>
-                            <label htmlFor="meal" style={{ display: "block", fontFamily: "var(--font-sans)",
-                              fontSize: "0.62rem", letterSpacing: "0.28em", textTransform: "uppercase",
-                              color: "rgba(30,20,10,0.45)", marginBottom: "0.5rem" }}>Meal Preference</label>
-                            <select id="meal" value={meal} onChange={e => setMeal(e.target.value)} required
-                              style={{ width: "100%", background: "transparent", fontFamily: "var(--font-sans)",
-                                fontSize: "0.95rem", color: meal ? "rgba(20,14,6,0.85)" : "rgba(30,20,10,0.3)",
-                                outline: "none", paddingBottom: "0.6rem", cursor: "pointer",
-                                borderBottom: "1px solid rgba(160,130,80,0.3)" }}>
-                              <option value="" disabled>Select your preference</option>
-                              <option value="beef">Filet Mignon</option>
-                              <option value="chicken">Herb Roasted Chicken</option>
-                              <option value="fish">Pan-Seared Salmon</option>
-                              <option value="vegetarian">Vegetarian</option>
-                              <option value="vegan">Vegan</option>
-                            </select>
-                          </div>
-
-                          <FieldTextarea id="dietary" name="dietary" rows={2}
-                            label="Dietary Restrictions or Allergies"
-                            placeholder="Please let us know..." />
                         </>
                       )}
 
@@ -585,7 +540,7 @@ export function RSVPForm() {
 
                       <div style={{ paddingTop: "0.5rem" }}>
                         <button type="submit"
-                          disabled={isSubmitting || !attendance || (attendance === "yes" && (!plusOne || !meal))}
+                          disabled={isSubmitting || !attendance || (attendance === "yes" && !plusOne)}
                           style={{ fontFamily: "var(--font-sans)", fontSize: "0.65rem", letterSpacing: "0.35em",
                             textTransform: "uppercase", padding: "0.9rem 3rem",
                             border: "1px solid var(--accent)", color: "var(--accent)",

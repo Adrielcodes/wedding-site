@@ -57,8 +57,8 @@ function ItemCard({ item }: { item: RegistryItem }) {
       style={{
         display: "block",
         height: "100%",
-        border: "1px solid rgba(201,168,76,0.18)",
-        background: "rgba(201,168,76,0.03)",
+        border: "1px solid var(--border)",
+        background: "var(--card)",
         overflow: "hidden",
         textDecoration: "none",
         transition: "border-color 0.3s ease, transform 0.3s ease",
@@ -83,7 +83,7 @@ function ItemCard({ item }: { item: RegistryItem }) {
               fontSize: "0.5rem",
               letterSpacing: "0.3em",
               textTransform: "uppercase",
-              color: "rgba(201,168,76,0.7)",
+              color: "rgba(233,207,134,0.95)",
             }}
           >
             Purchased
@@ -128,7 +128,7 @@ function ItemCard({ item }: { item: RegistryItem }) {
           style={{
             fontFamily: "var(--font-sans)",
             fontSize: "0.82rem",
-            color: "rgba(245,237,224,0.8)",
+            color: "var(--foreground)",
             lineHeight: 1.45,
             overflow: "hidden",
             display: "-webkit-box",
@@ -207,7 +207,7 @@ export function RegistrySection() {
   return (
     <section
       id="registry"
-      className="relative py-28 md:py-36 bg-secondary overflow-hidden"
+      className="paper-section relative py-28 md:py-36 overflow-hidden"
     >
       <CornerAccents size={64} />
 
@@ -257,7 +257,7 @@ export function RegistrySection() {
           </div>
           <p
             className="font-sans text-muted-foreground max-w-lg mx-auto mt-6 leading-relaxed"
-            style={{ fontSize: "0.92rem" }}
+            style={{ fontSize: "1.05rem" }}
           >
             Your presence at our wedding is the greatest gift of all. If you&apos;d like to celebrate with a gift,
             we&apos;ve curated a wish list on Amazon.

@@ -128,6 +128,11 @@ const photos = [
   },
 ]
 
+// Optimised copies live in /public/gallery/{thumb,full}/<name>.jpg
+const baseName = (src: string) => src.split("/").pop()!.replace(/\.[^.]+$/, "") + ".jpg"
+const thumb = (src: string) => `/gallery/thumb/${baseName(src)}`
+const full = (src: string) => `/gallery/full/${baseName(src)}`
+
 function RevealBlock({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -159,8 +164,38 @@ function RevealBlock({ children, delay = 0, className = "" }: { children: React.
 export function PhotoGallery() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
-  const prev = () => setLightboxIndex((i) => (i === null ? null : (i - 1 + photos.length) % photos.length))
-  const next = () => setLightboxIndex((i) => (i === null ? null : (i + 1) % photos.length))
+  const [dir, setDir] = useState<1 | -1>(1)
+  const touchX = useRef<number | null>(null)
+
+  const prev = () => {
+    setDir(-1)
+    setLightboxIndex((i) => (i === null ? null : (i - 1 + photos.length) % photos.length))
+  }
+  const next = () => {
+    setDir(1)
+    setLightboxIndex((i) => (i === null ? null : (i + 1) % photos.length))
+  }
+
+  // Lock page scroll (and pause smooth scrolling) while the lightbox is open
+  useEffect(() => {
+    const html = document.documentElement
+    if (lightboxIndex === null) return
+    html.dataset.scrollLock = "1"
+    document.body.style.overflow = "hidden"
+    return () => {
+      delete html.dataset.scrollLock
+      document.body.style.overflow = ""
+    }
+  }, [lightboxIndex])
+
+  // Preload neighbours so swiping feels instant
+  useEffect(() => {
+    if (lightboxIndex === null) return
+    for (const d of [1, -1]) {
+      const img = new window.Image()
+      img.src = full(photos[(lightboxIndex + d + photos.length) % photos.length].src)
+    }
+  }, [lightboxIndex])
 
   useEffect(() => {
     if (lightboxIndex === null) return
@@ -214,7 +249,7 @@ export function PhotoGallery() {
                 aria-label={`View: ${photo.alt}`}
               >
                 <Image
-                  src={photo.src}
+                  src={thumb(photo.src)}
                   alt={photo.alt}
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -242,58 +277,95 @@ export function PhotoGallery() {
       {/* Lightbox */}
       {lightboxIndex !== null && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center"
-          style={{ background: "rgba(0,0,0,0.95)" }}
+          className="lb"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Photo viewer"
           onClick={() => setLightboxIndex(null)}
+          onTouchStart={(e) => { touchX.current = e.touches[0].clientX }}
+          onTouchEnd={(e) => {
+            if (touchX.current === null) return
+            const dx = e.changedTouches[0].clientX - touchX.current
+            touchX.current = null
+            if (Math.abs(dx) > 45) {
+              if (dx < 0) next()
+              else prev()
+            }
+          }}
         >
-          <button
-            className="absolute top-6 right-6 text-white/60 hover:text-white transition-colors p-2"
-            onClick={() => setLightboxIndex(null)}
-            aria-label="Close"
-          >
-            <X className="w-6 h-6" />
+          <button className="lb-btn lb-close" onClick={() => setLightboxIndex(null)} aria-label="Close">
+            <X className="w-5 h-5" />
           </button>
-          <button
-            className="absolute left-4 md:left-8 text-white/50 hover:text-white transition-colors p-2"
-            onClick={(e) => { e.stopPropagation(); prev() }}
-            aria-label="Previous"
-          >
-            <ChevronLeft className="w-7 h-7" />
+          <button className="lb-btn lb-prev" onClick={(e) => { e.stopPropagation(); prev() }} aria-label="Previous photo">
+            <ChevronLeft className="w-6 h-6" />
           </button>
-          <div
-            className="relative"
-            style={{ width: "min(90vw, 1100px)", height: "min(80vh, 700px)" }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <Image
-              src={photos[lightboxIndex].src}
+
+          <figure className="lb-stage" onClick={(e) => e.stopPropagation()}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              key={lightboxIndex}
+              src={full(photos[lightboxIndex].src)}
               alt={photos[lightboxIndex].alt}
-              fill
-              className="object-contain"
-              sizes="90vw"
+              className="lb-img"
+              style={{ "--from": `${dir * 28}px` } as React.CSSProperties}
             />
-            <div
-              className="absolute top-0 left-0 w-8 h-8 pointer-events-none"
-              style={{ borderTop: "1px solid var(--accent)", borderLeft: "1px solid var(--accent)" }}
-            />
-            <div
-              className="absolute bottom-0 right-0 w-8 h-8 pointer-events-none"
-              style={{ borderBottom: "1px solid var(--accent)", borderRight: "1px solid var(--accent)" }}
-            />
-          </div>
-          <button
-            className="absolute right-4 md:right-8 text-white/50 hover:text-white transition-colors p-2"
-            onClick={(e) => { e.stopPropagation(); next() }}
-            aria-label="Next"
-          >
-            <ChevronRight className="w-7 h-7" />
+          </figure>
+
+          <button className="lb-btn lb-next" onClick={(e) => { e.stopPropagation(); next() }} aria-label="Next photo">
+            <ChevronRight className="w-6 h-6" />
           </button>
-          <p
-            className="absolute bottom-6 left-1/2 -translate-x-1/2 font-sans text-white/40"
-            style={{ fontSize: "0.7rem", letterSpacing: "0.3em" }}
-          >
-            {lightboxIndex + 1} / {photos.length}
-          </p>
+
+          <div className="lb-meta" onClick={(e) => e.stopPropagation()}>
+            <span className="lb-rule" />
+            <span>{String(lightboxIndex + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}</span>
+            <span className="lb-rule" />
+          </div>
+
+          <style>{`
+            .lb {
+              position: fixed; inset: 0; z-index: 9500;
+              display: flex; align-items: center; justify-content: center;
+              background: radial-gradient(ellipse at center, rgba(16,36,26,0.94) 0%, rgba(6,14,10,0.98) 100%);
+              backdrop-filter: blur(6px);
+              animation: lbIn 0.45s cubic-bezier(0.16,1,0.3,1) both;
+            }
+            @keyframes lbIn { from { opacity: 0; } to { opacity: 1; } }
+            .lb-stage {
+              position: relative; margin: 0;
+              width: min(88vw, 1200px); height: min(80vh, 820px);
+              display: flex; align-items: center; justify-content: center;
+            }
+            .lb-img {
+              max-width: 100%; max-height: 100%; object-fit: contain;
+              box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+              outline: 1px solid rgba(201,168,76,0.35); outline-offset: 10px;
+              animation: lbImg 0.55s cubic-bezier(0.16,1,0.3,1) both;
+            }
+            @keyframes lbImg {
+              from { opacity: 0; transform: translateX(var(--from)) scale(0.985); }
+              to   { opacity: 1; transform: none; }
+            }
+            .lb-btn {
+              position: absolute; z-index: 2;
+              display: inline-flex; align-items: center; justify-content: center;
+              width: 48px; height: 48px; border-radius: 50%;
+              color: rgba(245,237,224,0.75); border: 1px solid rgba(201,168,76,0.35);
+              background: rgba(10,22,16,0.4);
+              transition: color 0.25s, border-color 0.25s, background 0.25s;
+            }
+            .lb-btn:hover { color: #f5ede0; border-color: var(--gold); background: rgba(201,168,76,0.12); }
+            .lb-close { top: 1.25rem; right: 1.25rem; }
+            .lb-prev { left: clamp(0.5rem, 2.5vw, 2rem); }
+            .lb-next { right: clamp(0.5rem, 2.5vw, 2rem); }
+            @media (max-width: 640px) { .lb-prev, .lb-next { top: auto; bottom: 1.25rem; } .lb-meta { bottom: 2.1rem !important; } }
+            .lb-meta {
+              position: absolute; bottom: 1.6rem; left: 50%; transform: translateX(-50%);
+              display: flex; align-items: center; gap: 0.9rem;
+              font-family: var(--font-sans); font-size: 0.68rem; letter-spacing: 0.35em;
+              color: rgba(233,207,134,0.85);
+            }
+            .lb-rule { width: 28px; height: 1px; background: rgba(201,168,76,0.45); }
+          `}</style>
         </div>
       )}
     </section>

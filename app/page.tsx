@@ -11,23 +11,44 @@ import { SiteChrome } from "@/components/wedding/site-chrome"
 import { MarqueeBand } from "@/components/wedding/marquee-band"
 import { CountdownTimer } from "@/components/wedding/countdown-timer"
 import { RegistrySection } from "@/components/wedding/registry-section"
+import { PhotoBreak } from "@/components/wedding/photo-break"
+import { SmoothScroll } from "@/components/wedding/smooth-scroll"
 
 export default function WeddingPage() {
   return (
     <main className="min-h-screen">
       <IntroAnimation />
+      <SmoothScroll />
       <SiteChrome />
-      <Navigation />
-      <HeroSection />
-      <CountdownTimer />
-      <OurStory />
-      <MarqueeBand />
-      <PhotoGallery />
-      <EventDetails />
-      <Location />
-      <RegistrySection />
-      <RSVPForm />
-      <Footer />
+      {/* The site itself is the letter inside the intro envelope */}
+      <div id="letter">
+        <Navigation />
+        <HeroSection />
+        <CountdownTimer />
+        <OurStory />
+        <PhotoBreak
+          src="/hero/break-walking.jpg"
+          alt="Zamirah and Adriel walking hand in hand"
+          eyebrow="Miami · 07.02.2027"
+          line="Hand in hand, from here on."
+          position="50% 45%"
+        />
+        <MarqueeBand />
+        <PhotoGallery />
+        <EventDetails />
+        <Location />
+        <RegistrySection />
+        <PhotoBreak
+          src="/hero/break-running.jpg"
+          alt="Zamirah and Adriel running across a terrace"
+          eyebrow="Save the date"
+          line="We can't wait to celebrate with you."
+          position="50% 60%"
+          tone="warm"
+        />
+        <RSVPForm />
+        <Footer />
+      </div>
     </main>
   )
 }

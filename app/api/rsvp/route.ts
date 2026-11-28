@@ -8,8 +8,6 @@ type RSVPRequest = {
   attendance?: "yes" | "no"
   plusOne?: "yes" | "no" | "maybe" | null
   plusOneName?: string
-  meal?: string | null
-  dietary?: string
   songRequest?: string
   message?: string
 }
@@ -28,8 +26,6 @@ export async function POST(request: Request) {
     const attendance = body.attendance
     const plusOne = body.plusOne ?? ""
     const plusOneName = body.plusOneName?.trim() ?? ""
-    const meal = body.meal?.trim() ?? ""
-    const dietary = body.dietary?.trim() ?? ""
     const songRequest = body.songRequest?.trim() ?? ""
     const message = body.message?.trim() ?? ""
 
@@ -41,8 +37,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 })
     }
 
-    if (attendance === "yes" && (!["yes", "no", "maybe"].includes(plusOne) || !meal)) {
-      return NextResponse.json({ error: "Please answer the plus one question and pick a meal preference." }, { status: 400 })
+    if (attendance === "yes" && !["yes", "no", "maybe"].includes(plusOne)) {
+      return NextResponse.json({ error: "Please answer the plus one question." }, { status: 400 })
     }
 
     const smtpHost = process.env.SMTP_HOST
@@ -90,8 +86,6 @@ export async function POST(request: Request) {
       `Email: ${email}`,
       `Attendance: ${attendanceText}`,
       attendance === "yes" ? `Plus One: ${plusOneText}` : null,
-      attendance === "yes" ? `Meal: ${meal}` : null,
-      attendance === "yes" ? `Dietary: ${dietary || "None"}` : null,
       songRequest ? `Song Request: ${songRequest}` : null,
       `Message: ${message || "None"}`,  
     ].filter(Boolean)
@@ -108,8 +102,6 @@ export async function POST(request: Request) {
         <p><strong>Email:</strong> ${email}</p>
         <p><strong>Attendance:</strong> ${attendanceText}</p>
         ${attendance === "yes" ? `<p><strong>Plus One:</strong> ${plusOneText}</p>` : ""}
-        ${attendance === "yes" ? `<p><strong>Meal:</strong> ${meal}</p>` : ""}
-        ${attendance === "yes" ? `<p><strong>Dietary:</strong> ${dietary || "None"}</p>` : ""}
         ${songRequest ? `<p><strong>Song Request:</strong> ${songRequest}</p>` : ""}
         <p><strong>Message:</strong> ${message || "None"}</p>
       `,

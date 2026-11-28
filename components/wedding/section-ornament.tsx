@@ -13,6 +13,7 @@ export function SectionOrnament({
   return (
     <div
       aria-hidden="true"
+      className="ornament"
       style={{
         display: "flex",
         justifyContent: "center",
@@ -136,6 +137,7 @@ export function CornerAccents({ size = 48 }: { size?: number }) {
         <svg
           key={i}
           aria-hidden="true"
+          className="corner-accent"
           width={size}
           height={size}
           viewBox="0 0 48 48"

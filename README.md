@@ -10,7 +10,7 @@ A wedding website for our guests: event details, our story, photo gallery, trave
 - **Our Story & Photo Gallery** — engagement photos and the story of how we met
 - **Event Details & Location** — ceremony/reception times, venue info, and travel details
 - **Registry** — `GET /api/registry` pulls items from our Amazon wedding registry (parsing `__NEXT_DATA__` / JSON-LD), cached for 30 minutes with Next.js revalidation
-- **RSVP** — `POST /api/rsvp` validates the submission (attendance, guest count, meal choice, dietary needs, song requests) and sends it by email via Nodemailer/SMTP
+- **RSVP** — `POST /api/rsvp` validates the submission (attendance, plus one, song requests, message) and sends it by email via Nodemailer/SMTP
 - Responsive layout with light/dark theming
 
 ## Tech Stack

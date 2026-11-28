@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { MapPin, Car, Plane, Hotel } from "lucide-react"
+import { MapPin, Car, Plane, Hotel, Navigation2 } from "lucide-react"
 import { SectionOrnament, CornerAccents } from "./section-ornament"
 
 function RevealBlock({
@@ -100,10 +100,10 @@ export function Location() {
               <div className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: "var(--accent)" }} />
                 <div>
-                  <p className="font-sans text-foreground" style={{ fontSize: "0.9rem" }}>
+                  <p className="font-sans text-foreground" style={{ fontSize: "1.02rem" }}>
                     18850 SW 232nd St
                   </p>
-                  <p className="font-sans text-muted-foreground" style={{ fontSize: "0.9rem" }}>
+                  <p className="font-sans text-muted-foreground" style={{ fontSize: "1.02rem" }}>
                     Miami, FL 33170
                   </p>
                 </div>
@@ -115,10 +115,18 @@ export function Location() {
               style={{ background: "var(--border)" }}
             />
 
-            <p className="font-sans text-muted-foreground leading-relaxed mb-2" style={{ fontSize: "0.92rem" }}>
+            <p className="body-copy mb-10">
               Cinco Farm Gardens is a stunning tropical venue nestled in South Miami, offering lush garden settings
               and open-air spaces — the perfect backdrop for our outdoor celebration.
             </p>
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=18850+SW+232nd+St,+Miami,+FL+33170"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="map-cta"
+            >
+              <Navigation2 className="w-3.5 h-3.5" /> Get Directions
+            </a>
           </RevealBlock>
 
           {/* Map */}
@@ -134,19 +142,38 @@ export function Location() {
                 style={{ borderBottom: "2px solid var(--accent)", borderRight: "2px solid var(--accent)" }}
               />
               <iframe
-                src="https://maps.google.com/maps?q=18850+SW+232nd+St,+Miami,+FL+33170&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                src="https://maps.google.com/maps?q=18850+SW+232nd+St,+Miami,+FL+33170&t=&z=15&ie=UTF8&iwloc=&output=embed"
                 width="100%"
-                height="380"
-                style={{ border: 0, display: "block", filter: "grayscale(40%) contrast(1.1)" }}
+                height="420"
+                className="dark-map"
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 title="Wedding Venue Location"
               />
+              {/* forest + gold tint over the inverted map */}
+              <div className="dark-map-tint" aria-hidden="true" />
             </div>
-            <p className="font-sans text-muted-foreground mt-3" style={{ fontSize: "0.75rem", textAlign: "right" }}>
-              Click map for directions &rarr;
-            </p>
+            <style>{`
+              .dark-map {
+                border: 0; display: block;
+                filter: invert(0.92) hue-rotate(180deg) saturate(0.55) brightness(0.92) contrast(1.05);
+              }
+              .dark-map-tint {
+                position: absolute; inset: 0; pointer-events: none;
+                background:
+                  linear-gradient(0deg, rgba(47,107,74,0.35), rgba(47,107,74,0.35)),
+                  radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(8,20,14,0.55) 100%);
+                mix-blend-mode: color;
+              }
+              .map-cta {
+                display: inline-flex; align-items: center; gap: 0.6rem;
+                font-family: var(--font-sans); font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+                padding: 1rem 2rem; border: 1px solid var(--accent); color: var(--accent);
+                transition: background 0.3s, color 0.3s;
+              }
+              .map-cta:hover { background: var(--accent); color: var(--forest-deep); }
+            `}</style>
           </RevealBlock>
         </div>
 
@@ -165,8 +192,8 @@ export function Location() {
               >
                 <tip.icon className="w-4 h-4" style={{ color: "var(--accent)" }} />
               </div>
-              <h4 className="font-serif text-foreground text-xl mb-3">{tip.title}</h4>
-              <p className="font-sans text-muted-foreground leading-relaxed" style={{ fontSize: "0.88rem" }}>
+              <h4 className="font-serif text-foreground text-2xl mb-3">{tip.title}</h4>
+              <p className="body-copy" style={{ fontSize: "1rem" }}>
                 {tip.description}
               </p>
             </RevealBlock>

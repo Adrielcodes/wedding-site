@@ -3,7 +3,7 @@
 // render <Image> instead of the SVG.
 
 const STROKE = "var(--accent)"
-const FILL = "#050505"
+const FILL = "#16201a"
 
 type Look = { name: string; note: string; art: React.ReactNode }
 
@@ -87,7 +87,7 @@ function LookGrid({ title, looks, cols }: { title: string; looks: Look[]; cols: 
     <div>
       <p
         className="font-sans mb-6 text-center"
-        style={{ fontSize: "0.62rem", letterSpacing: "0.32em", textTransform: "uppercase", color: "rgba(255,255,255,0.55)" }}
+        style={{ fontSize: "0.62rem", letterSpacing: "0.32em", textTransform: "uppercase", color: "var(--muted-foreground)" }}
       >
         {title}
       </p>
@@ -96,12 +96,12 @@ function LookGrid({ title, looks, cols }: { title: string; looks: Look[]; cols: 
           <figure
             key={look.name}
             className="flex flex-col items-center px-4 pt-6 pb-5"
-            style={{ border: "1px solid rgba(201,168,76,0.15)" }}
+            style={{ border: "1px solid var(--border)", background: "rgba(255,252,244,0.45)" }}
           >
             <div className="w-full max-w-[110px] mb-4">{look.art}</div>
             <figcaption className="text-center">
-              <span className="block font-serif text-white text-lg leading-tight">{look.name}</span>
-              <span className="block font-sans text-white/45 mt-1" style={{ fontSize: "0.75rem" }}>
+              <span className="block font-serif text-foreground text-xl leading-tight">{look.name}</span>
+              <span className="block font-sans text-muted-foreground mt-1" style={{ fontSize: "0.85rem" }}>
                 {look.note}
               </span>
             </figcaption>
@@ -116,9 +116,9 @@ export function AttireInspo() {
   return (
     <div className="mt-12 text-left">
       <div className="flex items-center gap-4 mb-10">
-        <span className="flex-1 h-px" style={{ background: "rgba(201,168,76,0.15)" }} />
-        <p className="font-serif italic text-white/60 text-lg">Some inspiration</p>
-        <span className="flex-1 h-px" style={{ background: "rgba(201,168,76,0.15)" }} />
+        <span className="flex-1 h-px" style={{ background: "var(--border)" }} />
+        <p className="font-serif italic text-muted-foreground text-xl">Some inspiration</p>
+        <span className="flex-1 h-px" style={{ background: "var(--border)" }} />
       </div>
 
       <div className="space-y-12">
@@ -126,7 +126,7 @@ export function AttireInspo() {
         <LookGrid title="Suits" looks={suits} cols="md:grid-cols-3 max-w-3xl mx-auto" />
       </div>
 
-      <p className="font-sans text-white/45 text-center mt-10 max-w-xl mx-auto leading-relaxed" style={{ fontSize: "0.8rem" }}>
+      <p className="body-copy text-center mt-10 max-w-xl mx-auto" style={{ fontSize: "0.95rem" }}>
         Please skip short or cocktail-length dresses, colors and patterns, jeans, and sneakers.
       </p>
     </div>

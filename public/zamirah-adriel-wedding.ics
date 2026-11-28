@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Zamirah and Adriel//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:zamirah-adriel-wedding-20270702@zamiandadriel.com
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20270702
+DTEND;VALUE=DATE:20270703
+SUMMARY:Zamirah & Adriel's Wedding
+LOCATION:Cinco Farm Gardens\, 18850 SW 232nd St\, Miami\, FL 33170
+DESCRIPTION:Ceremony & reception. Times coming soon at https://zamiandadriel.com
+URL:https://zamiandadriel.com
+END:VEVENT
+END:VCALENDAR

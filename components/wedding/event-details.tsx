@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { Clock, MapPin, Calendar, Shirt } from "lucide-react"
+import Image from "next/image"
+import { Clock, MapPin, Calendar, CalendarPlus, Shirt } from "lucide-react"
 import { AttireInspo } from "./attire-inspo"
 import { SectionOrnament, CornerAccents } from "./section-ornament"
 
@@ -37,11 +38,18 @@ function RevealBlock({ children, delay = 0, className = "" }: { children: React.
   )
 }
 
+const GOOGLE_CAL =
+  "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+  "&text=" + encodeURIComponent("Zamirah & Adriel's Wedding") +
+  "&dates=20270702/20270703" +
+  "&location=" + encodeURIComponent("Cinco Farm Gardens, 18850 SW 232nd St, Miami, FL 33170") +
+  "&details=" + encodeURIComponent("Ceremony & reception. Times coming soon at https://zamiandadriel.com")
+
 export function EventDetails() {
   return (
     <section
       id="details"
-      className="relative py-28 md:py-36 overflow-hidden bg-background"
+      className="paper-section relative py-28 md:py-36 overflow-hidden"
     >
       {/* Corner accents */}
       <CornerAccents size={64} />
@@ -66,7 +74,7 @@ export function EventDetails() {
           >
             When &amp; Where
           </p>
-          <h2 className="font-serif text-white leading-none" style={{ fontSize: "clamp(2.8rem, 6vw, 5rem)" }}>
+          <h2 className="font-serif text-foreground leading-none" style={{ fontSize: "clamp(2.8rem, 6vw, 5rem)" }}>
             Wedding Details
           </h2>
           <div className="flex items-center justify-center gap-4 mt-6">
@@ -74,55 +82,84 @@ export function EventDetails() {
           </div>
         </RevealBlock>
 
-        {/* Single combined Ceremony & Reception card */}
+        {/* Ceremony & Reception — details + photo */}
         <RevealBlock delay={150} className="mb-20">
           <div
-            className="p-10 md:p-16 lift gold-sweep"
-            style={{ border: "1px solid rgba(201,168,76,0.2)" }}
+            className="grid md:grid-cols-[1.15fr_1fr] lift gold-sweep"
+            style={{ border: "1px solid var(--border)", background: "var(--card)" }}
           >
-            {/* Icon */}
-            <div
-              className="inline-flex items-center justify-center w-10 h-10 mb-8"
-              style={{ border: "1px solid var(--accent)" }}
-            >
-              <Calendar className="w-4 h-4" style={{ color: "var(--accent)" }} />
-            </div>
+            <div className="p-9 md:p-14 flex flex-col">
+              <div
+                className="inline-flex items-center justify-center w-11 h-11 mb-8"
+                style={{ border: "1px solid var(--accent)" }}
+              >
+                <Calendar className="w-4 h-4" style={{ color: "var(--accent)" }} />
+              </div>
 
-            <h3 className="font-serif text-white mb-8" style={{ fontSize: "2.4rem" }}>
-              Ceremony &amp; Reception
-            </h3>
+              <p className="luxury-label mb-3">Friday · July 2, 2027</p>
+              <h3 className="font-serif text-foreground mb-8 leading-tight" style={{ fontSize: "clamp(2.1rem, 4vw, 2.8rem)" }}>
+                Ceremony &amp; Reception
+              </h3>
 
-            {/* Venue */}
-            <div className="flex items-start gap-3 mb-6">
-              <MapPin className="w-3.5 h-3.5 mt-1 flex-shrink-0" style={{ color: "var(--accent)" }} />
-              <div>
-                <p className="font-sans text-white/80 mb-0.5" style={{ fontSize: "0.9rem" }}>
-                  Cinco Farm Gardens — Miami, FL
+              {/* Venue */}
+              <div className="flex items-start gap-3 mb-6">
+                <MapPin className="w-4 h-4 mt-1 flex-shrink-0" style={{ color: "var(--accent)" }} />
+                <div>
+                  <p className="font-serif text-foreground text-xl mb-0.5">Cinco Farm Gardens</p>
+                  <p className="font-sans text-muted-foreground" style={{ fontSize: "0.95rem" }}>
+                    18850 SW 232nd St, Miami, FL 33170
+                  </p>
+                </div>
+              </div>
+
+              <div className="h-px w-full mb-6" style={{ background: "var(--border)", opacity: 0.6 }} />
+
+              {/* Times — not set yet */}
+              <div className="flex items-start gap-3 mb-10">
+                <Clock className="w-4 h-4 mt-1 flex-shrink-0" style={{ color: "var(--accent)" }} />
+                <p className="body-copy" style={{ fontSize: "1rem" }}>
+                  Ceremony and reception times are coming soon. We&apos;ll post the full schedule here once it&apos;s set.
                 </p>
-                <p className="font-sans text-white/40 pl-0" style={{ fontSize: "0.78rem" }}>
-                  18850 SW 232nd St, Miami, FL 33170
-                </p>
+              </div>
+
+              {/* Add to calendar */}
+              <div className="mt-auto flex flex-wrap gap-3">
+                <a href={GOOGLE_CAL} target="_blank" rel="noopener noreferrer" className="cal-btn">
+                  <CalendarPlus className="w-3.5 h-3.5" /> Google Calendar
+                </a>
+                <a href="/zamirah-adriel-wedding.ics" download className="cal-btn">
+                  <CalendarPlus className="w-3.5 h-3.5" /> Apple / Outlook
+                </a>
               </div>
             </div>
 
-            {/* Divider */}
-            <div className="h-px w-full mb-8" style={{ background: "rgba(201,168,76,0.15)" }} />
-
-            {/* Times — not set yet */}
-            <div className="flex items-start gap-3">
-              <Clock className="w-3.5 h-3.5 mt-1 flex-shrink-0" style={{ color: "var(--accent)" }} />
-              <p className="font-sans text-white/55 leading-relaxed" style={{ fontSize: "0.88rem" }}>
-                Ceremony and reception times are coming soon. We&apos;ll post the full schedule here once it&apos;s set.
-              </p>
+            <div className="relative min-h-[320px] md:min-h-full overflow-hidden">
+              <Image
+                src="/hero/details-night.jpg"
+                alt="Zamirah and Adriel at night under the columns"
+                fill
+                sizes="(max-width: 768px) 100vw, 45vw"
+                className="object-cover transition-transform duration-[1.2s] hover:scale-105"
+              />
+              <div className="absolute inset-3 pointer-events-none" style={{ border: "1px solid rgba(233,207,134,0.45)" }} />
             </div>
           </div>
+          <style>{`
+            .cal-btn {
+              display: inline-flex; align-items: center; gap: 0.55rem;
+              font-family: var(--font-sans); font-size: 0.66rem; letter-spacing: 0.26em; text-transform: uppercase;
+              padding: 0.85rem 1.4rem; border: 1px solid var(--accent); color: var(--accent);
+              transition: background 0.3s, color 0.3s;
+            }
+            .cal-btn:hover { background: var(--accent); color: var(--beige); }
+          `}</style>
         </RevealBlock>
 
         {/* Dress Code */}
         <RevealBlock delay={300}>
           <div
             className="text-center py-14 px-6 md:px-12"
-            style={{ border: "1px solid rgba(201,168,76,0.2)" }}
+            style={{ border: "1px solid var(--border)", background: "var(--card)" }}
           >
             <div
               className="inline-flex items-center justify-center w-10 h-10 mb-6"
@@ -141,13 +178,13 @@ export function EventDetails() {
             >
               Dress Code
             </p>
-            <h3 className="font-serif text-white text-3xl md:text-4xl mb-4">
+            <h3 className="font-serif text-foreground text-3xl md:text-4xl mb-4">
               Formal Attire
             </h3>
-            <p className="font-sans text-white/60 max-w-xl mx-auto leading-relaxed mb-3" style={{ fontSize: "0.88rem" }}>
+            <p className="body-copy max-w-xl mx-auto mb-3">
               Long dresses and suits. No need for a tuxedo or ball gown, but please dress up.
             </p>
-            <p className="font-sans text-white/60 max-w-xl mx-auto leading-relaxed" style={{ fontSize: "0.88rem" }}>
+            <p className="body-copy max-w-xl mx-auto">
               Suggested palette: BLACK! That&apos;s it! Please avoid any color.
             </p>
             <AttireInspo />

@@ -22,7 +22,7 @@ export function Footer() {
   return (
     <footer
       className="py-20"
-      style={{ background: "#070d09", borderTop: "1px solid rgba(201,168,76,0.2)" }}
+      style={{ background: "var(--forest-deep)", borderTop: "1px solid rgba(201,168,76,0.2)" }}
     >
       <div className="container mx-auto px-6 md:px-10 max-w-7xl">
 

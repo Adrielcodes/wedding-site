@@ -99,7 +99,7 @@ function TimeUnit({ value, label, delay }: { value: string; label: string; delay
           style={{
             marginTop: "1rem",
             fontFamily: "var(--font-sans)",
-            fontSize: "0.58rem",
+            fontSize: "0.66rem",
             letterSpacing: "0.4em",
             textTransform: "uppercase",
             color: "rgba(201,168,76,0.65)",
@@ -180,7 +180,7 @@ export function CountdownTimer() {
             <p
               style={{
                 fontFamily: "var(--font-sans)",
-                fontSize: "0.6rem",
+                fontSize: "0.68rem",
                 letterSpacing: "0.6em",
                 textTransform: "uppercase",
                 color: "rgba(201,168,76,0.7)",
@@ -213,7 +213,7 @@ export function CountdownTimer() {
               <p
                 style={{
                   fontFamily: "var(--font-sans)",
-                  fontSize: "0.62rem",
+                  fontSize: "0.7rem",
                   letterSpacing: "0.45em",
                   textTransform: "uppercase",
                   color: "rgba(245,237,224,0.35)",

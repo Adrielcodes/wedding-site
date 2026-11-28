@@ -92,7 +92,7 @@ export function OurStory() {
   const sectionRef = useScrollReveal()
 
   return (
-    <section id="our-story" className="relative py-28 md:py-36 bg-background overflow-hidden">
+    <section id="our-story" className="paper-section relative py-28 md:py-36 overflow-hidden">
       {/* Corner accents */}
       <CornerAccents size={64} />
 
@@ -146,15 +146,15 @@ export function OurStory() {
               From a Christmas party<br />
               <em>to Miami.</em>
             </h3>
-            <p className="font-sans text-muted-foreground leading-relaxed mb-5" style={{ fontSize: "0.95rem" }}>
+            <p className="body-copy mb-5">
               We met at a friend&apos;s Christmas party in December 2024, over a party game that had us both laughing. A few months later we went on our first date — Ratatouille on a rooftop, Italian dinner after — and by that May we were official. In March 2026, on a beach in Puerto Rico, we got engaged.
             </p>
-            <p className="font-sans text-muted-foreground leading-relaxed" style={{ fontSize: "0.95rem" }}>
+            <p className="body-copy">
               Now we&apos;re getting married in Miami on July 2, 2027, and we want you there with us.
             </p>
             <div className="flex items-center gap-4 mt-8">
               <span className="gold-divider" />
-              <span className="font-serif italic text-muted-foreground text-lg">Zamirah &amp; Adriel</span>
+              <span className="font-serif italic text-muted-foreground text-xl">Zamirah &amp; Adriel</span>
             </div>
           </RevealBlock>
         </div>
@@ -165,10 +165,10 @@ export function OurStory() {
             {milestones.map((event, i) => (
               <RevealBlock key={i} delay={i * 120} className="flex gap-8 group">
                 {/* Left — date */}
-                <div className="w-24 flex-shrink-0 text-right pt-1">
+                <div className="w-20 md:w-28 flex-shrink-0 text-right pt-1.5">
                   <span
-                    className="font-sans text-muted-foreground"
-                    style={{ fontSize: "0.7rem", letterSpacing: "0.15em", textTransform: "uppercase" }}
+                    className="font-sans"
+                    style={{ fontSize: "0.78rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--accent)", fontWeight: 500 }}
                   >
                     {event.date}
                   </span>
@@ -186,9 +186,9 @@ export function OurStory() {
                 </div>
 
                 {/* Right — content */}
-                <div className="pb-10">
-                  <h4 className="font-serif text-xl text-foreground mb-2">{event.title}</h4>
-                  <p className="font-sans text-muted-foreground leading-relaxed" style={{ fontSize: "0.9rem" }}>
+                <div className="pb-12">
+                  <h4 className="font-serif text-2xl md:text-[1.7rem] text-foreground mb-2 leading-tight">{event.title}</h4>
+                  <p className="body-copy" style={{ fontSize: "1rem" }}>
                     {event.description}
                   </p>
                 </div>

@@ -49,11 +49,21 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative h-screen flex items-center justify-center overflow-hidden"
+      className="hero-root relative h-screen flex items-center justify-center overflow-hidden"
       style={{ background: "#0a1410" }}
     >
+      {/* Engagement photo — balcony shot on desktop, arches on phones */}
+      <picture className="hero-photo" aria-hidden="true">
+        <source media="(max-width: 767px)" srcSet="/hero/hero-arches.jpg" />
+        <img src="/hero/hero-balcony.jpg" alt="" fetchPriority="high" decoding="async" />
+      </picture>
+      {/* Forest-green tone over the photo */}
+      <div className="hero-tone" aria-hidden="true" />
+      {/* Darken behind the names + fade into the next section */}
+      <div className="hero-shade" aria-hidden="true" />
+
       {/* Animated aurora backdrop */}
-      <div className="aurora" />
+      <div className="aurora" style={{ opacity: 0.55, mixBlendMode: "screen" }} />
 
       {/* Floating gold particles */}
       {PARTICLES.map((p, i) => (
@@ -119,7 +129,7 @@ export function HeroSection() {
       {/* Content */}
       <div ref={parallaxRef} className="relative z-10 text-center px-6 select-none">
         <p
-          className="hero-sub font-sans text-white/35 tracking-[0.7em] uppercase mb-12"
+          className="hero-sub font-sans text-white/60 tracking-[0.7em] uppercase mb-12"
           style={{ fontSize: "0.58rem" }}
         >
           You Are Invited
@@ -153,7 +163,7 @@ export function HeroSection() {
         <div className="hero-date flex items-center justify-center gap-6 mt-12">
           <span className="hidden sm:inline-block" style={{ width: 40, height: 1, background: "rgba(201,168,76,0.4)" }} />
           <p
-            className="font-sans text-white/40 tracking-[0.55em] uppercase"
+            className="font-sans text-white/70 tracking-[0.55em] uppercase"
             style={{ fontSize: "0.6rem" }}
           >
             July 2, 2027 &nbsp;·&nbsp; Miami, FL
@@ -189,6 +199,43 @@ export function HeroSection() {
         @keyframes scrollPulse {
           0%   { transform: translateY(-100%); }
           100% { transform: translateY(250%); }
+        }
+        .hero-photo, .hero-photo img {
+          position: absolute; inset: 0; width: 100%; height: 100%;
+        }
+        .hero-photo img {
+          object-fit: cover;
+          object-position: 50% 42%;
+          filter: grayscale(1) contrast(1.1) brightness(0.74);
+          transform-origin: 50% 45%;
+          animation: heroKenBurns 18s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes heroKenBurns {
+          from { transform: scale(1.14); }
+          to   { transform: scale(1.02); }
+        }
+        html.intro-playing .hero-photo img { animation-play-state: paused; }
+        .hero-tone {
+          position: absolute; inset: 0; pointer-events: none;
+          background: #2f6b4a;
+          mix-blend-mode: color;
+          opacity: 0.42;
+        }
+        .hero-shade {
+          position: absolute; inset: 0; pointer-events: none;
+          background:
+            radial-gradient(ellipse 30% 44% at 50% 50%, rgba(4,12,8,0.6) 0%, rgba(4,12,8,0.25) 60%, rgba(4,12,8,0) 100%),
+            radial-gradient(ellipse at center, rgba(4,12,8,0) 45%, rgba(4,12,8,0.6) 100%),
+            linear-gradient(180deg, rgba(4,12,8,0.6) 0%, rgba(4,12,8,0.05) 20%, rgba(4,12,8,0.05) 72%, var(--secondary) 100%);
+        }
+        @media (max-width: 767px) {
+          .hero-photo img { object-position: 50% 100%; }
+          /* names sit in the arches; you two stay visible below */
+          .hero-root { align-items: flex-start; padding-top: 15vh; }
+          .hero-shade {
+            background:
+              linear-gradient(180deg, rgba(4,12,8,0.7) 0%, rgba(4,12,8,0.5) 46%, rgba(4,12,8,0) 64%, rgba(4,12,8,0.1) 84%, var(--secondary) 100%);
+          }
         }
         @keyframes heroFadeUp {
           from { opacity: 0; transform: translateY(30px); }

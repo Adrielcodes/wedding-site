@@ -24,7 +24,7 @@ export function Navigation() {
   }, [])
 
   const navBg = isScrolled
-    ? "bg-black/95 backdrop-blur-sm"
+    ? "bg-secondary/90 backdrop-blur-md shadow-[0_1px_0_rgba(201,168,76,0.22)]"
     : "bg-transparent"
 
   return (
@@ -71,7 +71,7 @@ export function Navigation() {
             onMouseEnter={(e) => {
               const el = e.currentTarget as HTMLAnchorElement
               el.style.background = "var(--accent)"
-              el.style.color = "#000"
+              el.style.color = "var(--forest-deep)"
             }}
             onMouseLeave={(e) => {
               const el = e.currentTarget as HTMLAnchorElement
@@ -95,7 +95,7 @@ export function Navigation() {
 
       {/* Mobile drawer */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-black border-t" style={{ borderColor: "var(--accent)" }}>
+        <div className="md:hidden bg-secondary border-t" style={{ borderColor: "var(--accent)" }}>
           <div className="container mx-auto px-6 py-8">
             <ul className="space-y-6">
               {navLinks.map((link) => (

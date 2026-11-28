@@ -19,12 +19,31 @@ const jost = Jost({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://zamiandadriel.com'),
   title: 'Zamirah & Adriel | Our Wedding',
   description: 'Join us in celebrating our love. Zamirah & Adriel are getting married on July 2, 2027.',
-  generator: 'v0.app',
+  openGraph: {
+    type: 'website',
+    url: 'https://zamiandadriel.com',
+    siteName: 'Zamirah & Adriel',
+    title: 'Zamirah & Adriel · July 2, 2027',
+    description: "You're invited — join us in Miami as we say I do.",
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'An ivory envelope sealed with a gold Z&A wax seal' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Zamirah & Adriel · July 2, 2027',
+    description: "You're invited — join us in Miami as we say I do.",
+    images: ['/og-image.jpg'],
+  },
   icons: {
     icon: '/icon.svg',
     apple: '/icon.svg',
+  },
+  // The site is already dark-themed — stop Dark Reader from recoloring it
+  // (it rewrites the SVG/inline styles, which also breaks React hydration).
+  other: {
+    'darkreader-lock': 'true',
   },
 }
 
